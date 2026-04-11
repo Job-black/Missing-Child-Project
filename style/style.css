@@ -1,0 +1,295 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+header{
+    background-color: rgb(17, 16, 16);
+    width: 100%;
+    height: 4rem;
+    padding-right: 10px; 
+    color: white;  
+   
+}
+
+.header-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h2{
+    padding-bottom:9px ;
+}
+.logo .shield{
+    background-color:rgb(172, 2, 2) ;
+    color: white;
+    margin-left: 20px;
+    border-radius: 3px;
+}
+.right-content{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    font-size: 20px;
+}
+.right-content ul{
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+}
+
+.right-content ul li{
+    list-style: none;
+}
+
+.right-content ul li a{
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+
+.right-content ul li a:hover{
+    color: red;
+    font-weight: bold;
+}
+
+.right-content .btn a{
+text-decoration: none;
+color: black;
+font-size: 20px;
+}
+
+.right-content .btn{
+    height: inherit;
+    background-color: rgb(186, 16, 16);
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.right-content .btn:hover{
+    background-color: green;
+}
+
+.main-content{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 30px 50px 70px 50px;
+    height: 60vh;
+     background: linear-gradient(135deg, #ef3737 0%, #060202 60%);
+    border-radius: 25px;
+    color: white;
+}
+
+.main-text{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 20px;
+}
+
+.logo2{
+    margin-left: 90vh;
+    margin-top: 7vh;
+    border-radius: 60px;
+    width: 110px;
+    height: 110px;
+    align-items: center;
+    background-color: #b10101;
+    font-size: 4rem;
+    font-weight: bold;
+    
+     margin-bottom: 30px;
+}
+
+main .cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 30px;
+    margin-left: 70px;
+    margin-bottom: 40px;
+}
+
+main .cards .card{
+    width: 60%;
+    height: 100%;
+    background-color: rgb(8, 8, 8);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 20px;
+}
+
+main .cards .card .hour{
+    font-size: 2.5rem;
+}
+
+
+
+
+
+
+
+
+.sentence{
+    display: flex;
+    font-size: 1.9rem;
+    font-weight: bold;
+    height: 2rem;
+    overflow: hidden;
+    text-align: center;
+   padding-bottom: 30px;
+ padding-left: 290px;
+}
+
+.sliding-words{
+    display: flex;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    padding-left: 10px;
+    color: #ae0404;
+    animation: slide 6s infinite cubic-bezier(0.648,0.045,0.355,1);
+}
+
+.alert-btn button a{
+    font-size: 3rem;
+}
+
+.btn3{
+    margin-left: 400px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+.btn3 button a{
+    text-decoration: none;
+    color: black;
+}
+
+.btn3 button a:hover{
+    color: white;
+    font-size: 15px;
+}
+
+.btn3 .red{
+    padding: 7px;
+    background-color: red;
+    border-radius: 20px;
+}
+
+.btn3 .white{
+     padding: 7px;
+    background-color: rgb(11, 212, 24);
+    border-radius: 20px;
+}
+
+@keyframes slide{
+    0% ,25%{
+        transform: translateY(0);
+    }
+    30%,55%{
+        transform: translateY(-2.5rem);
+    }
+    60%,80%{
+        transform: translateY(-4.5rem);
+    }
+    90%,100%{
+        transform: translateY(-7rem);
+    }
+}
+
+@media (max-width:755px){
+.sentence{
+    display: flex;
+    font-size: 1.9rem;
+    font-weight: bold;
+    height: 2rem;
+    overflow: hidden;
+    text-align: center;
+   padding-bottom: 40px;
+ padding-left: 0px;
+}
+
+.sliding-words{
+    font-size: 20px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 10px;
+    color: #ae0404;
+    animation: slide 6s infinite cubic-bezier(0.648,0.045,0.355,1);
+}
+
+
+
+    .main-content{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 30px;
+    height: 90vh;
+    background-color: rgb(152, 143, 143);
+    
+}
+
+.main-text{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.6;
+    height: 0vh;
+}
+
+.logo2{
+    margin-left: 25vh ;
+    margin-top: 7vh;
+    border-radius: 60px;
+    width: 110px;
+    height: 110px;
+    align-items: center;
+    background-color: #c20a0a;
+    font-size: 4rem;
+     margin-bottom: 30px;
+}
+
+.logo h2{
+    padding-bottom:9px ;
+    font-size: 11px;
+}
+
+.btn3{
+    margin-left: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding-top: 150px;
+    padding-right: 40px;
+}
+
+.btn3 button a{
+    text-decoration: none;
+    color: black;
+}
+
+.btn3 .red{
+    padding: 7px;
+    background-color: red;
+    border-radius: 20px;
+}
+
+.btn3 .white{
+     padding: 7px;
+    background-color: rgb(14, 230, 57);
+    border-radius: 20px;
+}
+
+}

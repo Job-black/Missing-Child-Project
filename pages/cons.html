@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Submitted — SafeTrace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --bg: #f2f3f7;
+      --surface: #0e0e0f;
+      --surface2: #1c2030;
+      --border: rgba(255,255,255,0.08);
+      --text: #f0f2f8;
+      --muted: #7a8099;
+      --radius: 10px;
+      --radius-lg: 16px;
+    }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+ 
+    nav {
+      background: rgba(13,15,20,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+ 
+    .nav-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+ 
+    .nav-logo .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #e8414a;
+      animation: pulse 2s infinite;
+    }
+ 
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+ 
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+ 
+    .confirm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      animation: fadeUp 0.6s ease both;
+    }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* SUCCESS CHECKMARK */
+    .success-ring {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .success-ring.type-missing {
+      background: rgba(232,65,74,0.1);
+      border: 2px solid rgba(232,65,74,0.3);
+    }
+ 
+    .success-ring.type-found {
+      background: rgba(39,174,96,0.1);
+      border: 2px solid rgba(39,174,96,0.3);
+    }
+ 
+    .success-ring .check-svg { width: 40px; height: 40px; }
+ 
+    .confirm-card h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+ 
+    .confirm-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+ 
+    /* CASE ID BLOCK */
+    .case-id-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+ 
+    .case-id-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+ 
+    .case-id-value {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+ 
+    .case-id-value.type-missing { color: #ff6b72; }
+    .case-id-value.type-found { color: #5ce88a; }
+ 
+    .case-id-hint { font-size: 0.78rem; color: var(--muted); }
+ 
+    /* DETAILS TABLE */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+ 
+    .details-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+ 
+    .details-table tr:last-child { border-bottom: none; }
+ 
+    .details-table td {
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+    }
+ 
+    .details-table td:first-child { color: var(--muted); width: 45%; }
+    .details-table td:last-child { color: var(--text); font-weight: 500; }
+ 
+    /* WHAT HAPPENS NEXT */
+    .timeline {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+ 
+    .timeline h3 {
+      font-family: 'Sora', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+ 
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 1rem;
+      align-items: flex-start;
+    }
+ 
+    .timeline-dot {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: 'Sora', sans-serif;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+ 
+    .dot-1 { background: rgba(232,65,74,0.15); color: #ff6b72; }
+    .dot-2 { background: rgba(245,166,35,0.15); color: #f5a623; }
+    .dot-3 { background: rgba(74,144,226,0.15); color: #4a90e2; }
+    .dot-4 { background: rgba(39,174,96,0.15); color: #27ae60; }
+ 
+    .timeline-content h4 {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+ 
+    .timeline-content p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+ 
+    /* ACTIONS */
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+ 
+    .btn-primary {
+      background: #e8414a;
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.9rem 1.5rem;
+      font-family: 'Sora', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+ 
+    .btn-primary:hover { background: #d03840; }
+    .btn-primary.green { background: #27ae60; }
+    .btn-primary.green:hover { background: #219a52; }
+ 
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
+    }
+ 
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+ 
+    /* SHARE BAR */
+    .share-bar {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+ 
+    .share-bar p { font-size: 0.82rem; color: var(--muted); flex: 1; line-height: 1.5; }
+    .share-bar p strong { color: var(--text); }
+ 
+    .share-btns { display: flex; gap: 8px; flex-shrink: 0; }
+ 
+    .share-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+    }
+ 
+    .share-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+ 
+    /* COPY FEEDBACK */
+    .copy-feedback {
+      font-size: 0.75rem;
+      color: #5ce88a;
+      text-align: center;
+      height: 16px;
+      margin-bottom: 0.5rem;
+      transition: opacity 0.3s;
+    }
+ 
+    @media (max-width: 600px) {
+      .confirm-card { padding: 2rem 1.25rem; }
+      .confirm-card h1 { font-size: 1.4rem; }
+      .share-bar { flex-wrap: wrap; }
+      .share-btns { width: 100%; }
+    }
+        .logo h2{
+    padding-bottom:9px ;
+}
+.logo .shield{
+    background-color:rgb(172, 2, 2) ;
+    color: white;
+    margin-left: 20px;
+    border-radius: 3px;
+}
+  </style>
+</head>
+<body>
+ 
+<nav>
+   <div class="logo">
+                <h2><span class="shield" style="font-size: 2.5rem;">&#128737</span> <span class="text" style="color: white;">SAFE WATCH</span></h2> 
+   </div>
+</nav>
+ 
+<div class="main">
+  <div class="confirm-card">
+ 
+    <div class="success-ring" id="successRing">
+      <svg class="check-svg" id="checkIcon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 20L17 27L30 13" stroke="#27ae60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+ 
+    <h1 id="confirmTitle">Report Submitted</h1>
+    <p id="confirmMessage">Your report has been received and is being reviewed by our team right now. You will be contacted shortly.</p>
+ 
+    <div class="case-id-block">
+      <span class="case-id-label">Your Case Reference Number</span>
+      <span class="case-id-value" id="caseIdDisplay">—</span>
+      <span class="case-id-hint">Save this number — quote it in all communications with us and authorities</span>
+    </div>
+ 
+    <table class="details-table" id="detailsTable">
+      <tr><td>Report type</td><td id="dt-type">—</td></tr>
+      <tr><td>Child name</td><td id="dt-name">—</td></tr>
+      <tr><td>Reported by</td><td id="dt-reporter">—</td></tr>
+      <tr><td>Location</td><td id="dt-location">—</td></tr>
+      <tr><td>Submitted at</td><td id="dt-time">—</td></tr>
+      <tr><td>Status</td><td><span style="color:#5ce88a; font-weight:600;">&#9679; Under Review</span></td></tr>
+    </table>
+ 
+    <!-- WHAT HAPPENS NEXT -->
+    <div class="timeline">
+      <h3>What Happens Next</h3>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-1">1</div>
+        <div class="timeline-content">
+          <h4>Immediate Review (within 30 min)</h4>
+          <p>Our 24/7 team reviews your report and flags it for urgency based on the details provided.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-2">2</div>
+        <div class="timeline-content">
+          <h4>Cross-Matching & Verification</h4>
+          <p>We cross-match the report against our national missing persons database and notify law enforcement partners.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-3">3</div>
+        <div class="timeline-content">
+          <h4>Alert Published</h4>
+          <p>If consent was given, a public alert is issued across our network, social media, and partner organisations.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-4">4</div>
+        <div class="timeline-content">
+          <h4>You'll Be Contacted</h4>
+          <p>We'll contact you using your preferred method as soon as there is an update on the case.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- SHARE -->
+    <div class="share-bar">
+      <p><strong>Help spread the word.</strong> Sharing the alert on social media can dramatically increase the chances of finding the child.</p>
+      <div class="share-btns">
+        <button class="share-btn" onclick="shareWhatsApp()">&#128242; WhatsApp</button>
+        <button class="share-btn" onclick="copyLink()">&#128279; Copy Link</button>
+      </div>
+    </div>
+ 
+    <div class="copy-feedback" id="copyFeedback"></div>
+ 
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+      <a href="/index.html" class="btn-primary" id="homeBtn">Return to Home</a>
+      <a href="#" class="btn-secondary" id="anotherBtn">Submit Another Report</a>
+      <a href="#" class="btn-secondary">Search Missing Persons Database</a>
+    </div>
+ 
+  </div>
+</div>
+ 
+<script>
+  // Load case data from sessionStorage
+  const raw = sessionStorage.getItem('caseData');
+  const data = raw ? JSON.parse(raw) : null;
+ 
+  const isMissing = !data || data.type === 'missing';
+ 
+  // Style based on type
+  const ring = document.getElementById('successRing');
+  const checkIcon = document.getElementById('checkIcon').querySelector('path');
+  const caseIdEl = document.getElementById('caseIdDisplay');
+  const homeBtn = document.getElementById('homeBtn');
+  const anotherBtn = document.getElementById('anotherBtn');
+ 
+  if (isMissing) {
+    ring.classList.add('type-missing');
+    checkIcon.setAttribute('stroke', '#ff6b72');
+    caseIdEl.classList.add('type-missing');
+    homeBtn.classList.remove('green');
+    document.getElementById('confirmTitle').textContent = 'Missing Child Report Submitted';
+    document.getElementById('confirmMessage').textContent = 'Your report has been received and flagged as urgent. Our response team is reviewing it right now and will contact you shortly.';
+    anotherBtn.href = 'report-missing-child.html';
+    anotherBtn.textContent = 'Submit Another Missing Report';
+  } else {
+    ring.classList.add('type-found');
+    caseIdEl.classList.add('type-found');
+    homeBtn.classList.add('green');
+    document.getElementById('confirmTitle').textContent = 'Found Child Report Submitted';
+    document.getElementById('confirmMessage').textContent = 'Thank you — you may have just reunited a family. Our team is cross-matching your report with missing children in our database right now.';
+    anotherBtn.href = 'report-found-child.html';
+    anotherBtn.textContent = 'Submit Another Found Report';
+  }
+ 
+  if (data) {
+    caseIdEl.textContent = data.caseId;
+    document.getElementById('dt-type').textContent = isMissing ? 'Missing Child Report' : 'Found Child Report';
+    document.getElementById('dt-name').textContent = data.childName || '—';
+    document.getElementById('dt-reporter').textContent = data.reporterName || '—';
+    document.getElementById('dt-location').textContent = data.location || '—';
+    document.getElementById('dt-time').textContent = data.submittedAt || new Date().toLocaleString();
+  } else {
+    caseIdEl.textContent = 'MC-' + Date.now().toString(36).toUpperCase();
+    document.getElementById('dt-type').textContent = 'Missing Child Report';
+    document.getElementById('dt-name').textContent = 'Not specified';
+    document.getElementById('dt-reporter').textContent = 'Not specified';
+    document.getElementById('dt-location').textContent = 'Not specified';
+    document.getElementById('dt-time').textContent = new Date().toLocaleString();
+  }
+ 
+  function shareWhatsApp() {
+    const caseId = caseIdEl.textContent;
+    const msg = encodeURIComponent(
+      '🚨 ALERT: A missing child has been reported on SafeTrace.\n\nCase ID: ' + caseId +
+      '\n\nIf you have any information, please contact SafeTrace immediately or call 1-800-THE-LOST.\n\nVisit: ' + window.location.origin
+    );
+    window.open('https://wa.me/?text=' + msg, '_blank');
+  }
+ 
+  function copyLink() {
+    const caseId = caseIdEl.textContent;
+    const text = 'SafeTrace Case ' + caseId + ' — ' + window.location.href;
+    navigator.clipboard.writeText(text).then(() => {
+      const fb = document.getElementById('copyFeedback');
+      fb.textContent = '✓ Link copied to clipboard';
+      fb.style.opacity = '1';
+      setTimeout(() => { fb.style.opacity = '0'; fb.textContent = ''; }, 3000);
+    });
+  }
+ 
+  // Animate check on load
+  const path = document.getElementById('checkIcon').querySelector('path');
+  const length = path.getTotalLength ? path.getTotalLength() : 40;
+  path.style.strokeDasharray = length;
+  path.style.strokeDashoffset = length;
+  path.style.transition = 'stroke-dashoffset 0.6s ease 0.3s';
+  setTimeout(() => { path.style.strokeDashoffset = 0; }, 100);
+</script>
+</body>
+</html>

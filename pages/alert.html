@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style/alert.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="alert-page">
+        <header class="alert-status-bar">
+            <button onclick="goBack()"><a href="/index.html">&larr; Back</a></button>
+        <div class="urgent-tag"> URGENT MISSING ALERT</div>
+        <div class="timestamp">
+            File ID: #8821 | 2 hours ago
+        </div>
+    </header>
+
+    <div class="alert-container-wrapper">
+        <section class="id-card">
+            <div class="person-photo-container">
+                <img src="" alt="">
+            </div>
+            <div class="person-details">
+                <h1>John Doe(19)</h1>
+                <p><strong>Last Seen:</strong> UB Junction ,Buea</p>
+                <p><strong>Apperance:</strong>height 1.7m, Black Hoodie , Blue Jeans.</p>
+                <p class="description">
+                    Last seen heading toward MOlyko around 2:00 Pm today
+                </p>
+            </div>
+        </section>
+
+        <section class="action-pannel">
+            <div id="map"></div><div class="broadcast-section">
+                <h3>share this Alert</h3>
+                <button class="share-btn-main" onclick="shareAlert">
+                    Broadcast to social Media
+                </button>
+            </div>
+
+            <div class="contact-section">
+                <a href="112" class="call-police-btn">call Emergency Service</a>
+            </div>
+        </section>
+    </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.alert-page{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.alert-status-bar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #D32F2f;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+.alert-status-bar button a{
+    text-decoration: none;
+    color: black;
+}
+
+.alert-container-wrapper{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+@media(max-width:768px){
+    .alert-container-wrapper{
+    grid-template-columns: 1fr;
+    }
+}
+
+.person-photo-container img{
+    width: 100%;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.call-police-btn{
+    display: block;
+    text-align: center;
+    background: black;
+    color: white;
+    padding: 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+}
